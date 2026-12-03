@@ -36,30 +36,37 @@ public class LoginView extends JFrame {
         getContentPane().add(btnEntrar);
 
         // Ação do botão de login
+     // Ação do botão de login
         btnEntrar.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
-                String usuario = txtUsuario.getText();
-                String senha = new String(txtSenha.getPassword());
-
-                // Validação simples de exemplo (pode ser validado com o Banco de Dados depois)
-                if (usuario.equals("root") && senha.equals("aluno2")) {
-                    JOptionPane.showMessageDialog(null, "Login realizado com sucesso!");
-                    
-                    // Abre a tela principal e fecha a de login
-                    HomeView home = new HomeView();
-                    home.setVisible(true);
-                    dispose();
-                } else {
-                    JOptionPane.showMessageDialog(null, "Usuário ou senha inválidos!", "Erro", JOptionPane.ERROR_MESSAGE);
-                }
+                String usuarioDigitado = getUsuario();
+                String senhaDigitada = getSenha();
+                
+                System.out.println("Tentativa de login com o usuário: " + usuarioDigitado);
+                
+                // --- ADICIONE ESTE BLOCO PARA ABRIR A HOME E FECHAR O LOGIN ---
+                // Aqui você pode colocar uma validação simples ou abrir direto:
+                HomeView home = new HomeView(); // Cria a tela principal
+                home.setVisible(true);          // Torna a tela principal visível
+                
+                dispose(); // Fecha a tela de login atual
             }
         });
     }
 
+    // --- MÉTODOS GET PARA RECUPERAR OS DADOS DIGITADOS ---
+    
+    public String getUsuario() {
+        return txtUsuario.getText();
+    }
+
+    public String getSenha() {
+        return new String(txtSenha.getPassword());
+    }
+
+    // --- MÉTODO MAIN PARA EXECUTAR A TELA DIRETAMENTE ---
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(new Runnable() {
-            @Override
+        java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
                 new LoginView().setVisible(true);
             }
