@@ -10,7 +10,7 @@ public class Conexao {
     final private String bancoM = "campeonato_futebol";
     final private String UrlM = "jdbc:mysql://localhost:3306/" + bancoM;
     final private String usuarioM = "root";
-    final private String senhaM = "aluno";
+    final private String senhaM = "aluno2";
 
     private Connection conexaoM;
 
