@@ -18,7 +18,7 @@ public class UsuarioDAO {
                            + "senha VARCHAR(100) NOT NULL"
                            + ")";
 
-            String sqlInsertPadrao = "INSERT IGNORE INTO usuario (usuario, senha) VALUES ('admin', '1234')";
+            String sqlInsertPadrao = "INSERT IGNORE INTO usuario (usuario, senha) VALUES ('root', 'aluno2')";
 
             try (Connection conexao = objConexao.getConexao();
                  Statement stmt = conexao.createStatement()) {
